@@ -352,7 +352,7 @@ public:
 	bool is_visible() const;
 	bool is_visible_in_tree() const {
 		ERR_READ_THREAD_GUARD_V(false); // Since visibility can only be changed from main thread, this is safe to call.
-#ifdef DEV_ENABLED
+#if DEV_ENABLED
 		// As this is newly introduced, regression test the old method against the new in DEV builds.
 		// If no regressions, this can be removed after a beta.
 		bool visible = _is_visible_in_tree_reference();
