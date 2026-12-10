@@ -1,7 +1,7 @@
 short_name = "godot"
 name = "Godot Engine"
 major = 4
-minor = 8
+minor = 9
 patch = 0
 status = "ver0-custom"
 module_config = ""
