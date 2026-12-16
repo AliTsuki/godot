@@ -305,7 +305,7 @@ void Array::append_array(const Array &p_array) {
 	int i = 0;
 	Variant tmp;
 	for (; i < count; ++i) {
-		const Variant *value = _p->typed.validate(read[i], tmp, "append_array");
+		const Variant *value = _p->typed.validate(read[i], tmp);
 		ERR_FAIL_NULL(value);
 		if (value == &tmp) {
 			break;
@@ -327,7 +327,7 @@ void Array::append_array(const Array &p_array) {
 	}
 	write[i] = std::move(tmp);
 	for (int j = i + 1; j < count; ++j) {
-		const Variant *value = _p->typed.validate(read[j], write[j], "append_array");
+		const Variant *value = _p->typed.validate(read[j], write[j]);
 		ERR_FAIL_NULL(value);
 		if (value != &write[j]) {
 			write[j] = *value;
