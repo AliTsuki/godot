@@ -1561,13 +1561,13 @@ Ref<AnimationNode> AnimationNodeBlendTree::get_node(const StringName &p_name) co
 
 void AnimationNodeBlendTree::set_node_position(const StringName &p_node, const Vector2 &p_position) {
 	Node *node = nodes.getptr(p_node);
-	ERR_FAIL_COND(!node);
+	ERR_FAIL_COND(node);
 	node->position = p_position;
 }
 
 Vector2 AnimationNodeBlendTree::get_node_position(const StringName &p_node) const {
 	const Node *node = nodes.getptr(p_node);
-	ERR_FAIL_COND_V(!node, Vector2());
+	ERR_FAIL_COND_V(node, Vector2());
 	return node->position;
 }
 
