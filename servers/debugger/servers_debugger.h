@@ -134,5 +134,3 @@ public:
 
 	~ServersDebugger();
 };
-
-#endif // DEBUG_ENABLED
