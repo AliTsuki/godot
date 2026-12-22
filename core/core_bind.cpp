@@ -2468,8 +2468,6 @@ void EngineDebugger::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("clear_breakpoints"), &EngineDebugger::clear_breakpoints);
 }
 
-#endif // defined(DEBUG_ENABLED) || !defined(DISABLE_DEPRECATED)
-
 Variant WeakRef::get_ref() const {
 	if (ref.is_null()) {
 		return Variant();
