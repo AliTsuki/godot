@@ -2291,7 +2291,8 @@ void RendererSceneCull::_light_instance_setup_directional_shadow(int p_shadow_in
 			}
 			Vector<Plane> receiver_frustum_planes = camera_matrix.get_projection_planes(p_cam_transform);
 			// We need world space here, not local space.
-			light_culler->prepare_directional_light_cascade(p_shadow_index, i, receiver_frustum_planes, frustum_corners_world);
+			real_t receiver_floor = split_begin < p_fog_length ? -Math::INF : p_ground_level;
+			light_culler->prepare_directional_light_cascade(p_shadow_index, i, receiver_frustum_planes, frustum_corners_world, receiver_floor);
 		}
 
 		constexpr bool USE_TIGHTER_DRAW_RECT = true;
