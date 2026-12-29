@@ -1,9 +1,9 @@
 short_name = "godot"
 name = "Godot Engine"
 major = 4
-minor = 8
+minor = 9
 patch = 0
-status = "pinned.reginleif"
+status = "ali.custom.ver0"
 module_config = ""
 website = "https://godotengine.org"
 docs = "latest"
