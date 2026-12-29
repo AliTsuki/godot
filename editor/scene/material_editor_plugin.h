@@ -63,15 +63,30 @@ class MaterialEditor : public Control {
 		FLOOR,
 	};
 
+	// Both 2D and 3D materials.
+	Ref<Material> material;
+	SubViewportContainer *vc = nullptr;
+	SubViewport *viewport = nullptr;
+	VBoxContainer *layout_error = nullptr;
+	Label *error_label = nullptr;
+	bool is_unsupported_shader_mode = false;
+	bool autohide_buttons = false;
+
+	struct ThemeCache {
+		Ref<Texture2D> light_1_icon;
+		Ref<Texture2D> light_2_icon;
+		Ref<Texture2D> floor_icon;
+		Ref<Texture2D> sphere_icon;
+		Ref<Texture2D> box_icon;
+		Ref<Texture2D> quad_icon;
+		Ref<Texture2D> checkerboard;
+	} theme_cache;
+
 	SubViewportContainer *vc_2d = nullptr;
 	SubViewport *viewport_2d = nullptr;
 	HBoxContainer *layout_2d = nullptr;
 	ColorRect *rect_instance = nullptr;
 
-	// Both 2D and 3D materials.
-	Ref<Material> material;
-	SubViewportContainer *vc = nullptr;
-	SubViewport *viewport = nullptr;
 	Node3D *rotation = nullptr;
 	MeshInstance3D *sphere_instance = nullptr;
 	MeshInstance3D *box_instance = nullptr;
@@ -87,11 +102,6 @@ class MaterialEditor : public Control {
 	Ref<BoxMesh> box_mesh;
 	Ref<QuadMesh> quad_mesh;
 	Ref<PlaneMesh> floor_mesh;
-
-	VBoxContainer *layout_error = nullptr;
-	Label *error_label = nullptr;
-	bool is_unsupported_shader_mode = false;
-	bool autohide_buttons = false;
 
 	HBoxContainer *layout_3d = nullptr;
 
@@ -109,16 +119,6 @@ class MaterialEditor : public Control {
 	AABB contents_aabb;
 
 	Ref<BaseMaterial3D> default_floor_material;
-
-	struct ThemeCache {
-		Ref<Texture2D> light_1_icon;
-		Ref<Texture2D> light_2_icon;
-		Ref<Texture2D> floor_icon;
-		Ref<Texture2D> sphere_icon;
-		Ref<Texture2D> box_icon;
-		Ref<Texture2D> quad_icon;
-		Ref<Texture2D> checkerboard;
-	} theme_cache;
 
 	void _on_visibility_switch_pressed(int p_shape);
 	void _on_shape_switch_pressed(int p_shape);
