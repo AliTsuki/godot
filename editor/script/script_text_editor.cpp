@@ -176,7 +176,7 @@ ScriptTextEditor::DocumentMenuHandlerScTE::DocumentMenuHandlerScTE(DocumentEdito
 #ifdef DEBUG_ENABLED
 	reginleif_menu->get_popup()->add_item(TTRC("Show Disassembly"), SHOW_DISASSEMBLY);
 #endif
-	reginleif_menu->get_popup()->connect("id_pressed", callable_mp(this, &EditMenusScTE::_reginleif_item_pressed));
+	reginleif_menu->get_popup()->connect("id_pressed", callable_mp(this, &DocumentMenuHandlerScTE::_reginleif_item_pressed));
 	add_child(reginleif_menu);
 }
 
