@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  static_raycaster.cpp                                                  */
+/*  project_operations.h                                                  */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             GODOT ENGINE                               */
@@ -28,13 +28,38 @@
 /* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
 /**************************************************************************/
 
-#include "static_raycaster.h"
+#pragma once
 
-Ref<StaticRaycaster> (*StaticRaycaster::create_function)() = nullptr;
+#include "core/config/project_settings.h"
+#include "core/error/error_list.h"
+#include "editor/version_control/editor_vcs_interface.h"
 
-Ref<StaticRaycaster> StaticRaycaster::create() {
-	if (create_function) {
-		return Ref<StaticRaycaster>(create_function());
-	}
-	return Ref<StaticRaycaster>();
-}
+class ConfigFile;
+
+template <typename T>
+class Ref;
+
+class String;
+
+class ProjectOperations {
+public:
+	static String resolve_origin_path(const String &p_path, bool &r_is_zip);
+	static Error validate_origin(const String &p_path, String &r_err_str, String &r_zip_root);
+	static Error validate_origin_zip(const String &p_path, String &r_zip_root, String &r_err_str);
+	static Error validate_origin_folder(const String &p_path, String &r_err_str);
+	static Error validate_destination(const String &p_path, bool p_using_origin, String &r_err_str, bool &r_is_folder_empty, bool p_create_folder = false, bool *r_subdir_exists = nullptr);
+	static bool validation_common_check(const String &p_path, String &r_err_str);
+	static bool is_destination_inside_origin(const String &p_destination_path, const String &p_origin_path);
+
+	static Error create_project(const String &p_path, const HashMap<String, Variant> &p_settings, EditorVCSInterface::VCSMetadata p_vcs_metadata = EditorVCSInterface::VCSMetadata::NONE);
+	static Error duplicate_project(const String &p_origin_path, const String &p_destination_path);
+	static Error install_zip_project(const String &p_origin_path, const String &p_destination_path, const String &p_root_path, Vector<String> &r_failed_files);
+
+	static Error create_project_dir(const String &p_path);
+#ifdef ANDROID_ENABLED
+	static void create_nomedia_file(const String &p_path);
+#endif
+	static void merge_project_settings(const HashMap<String, Variant> &p_added_settings, ProjectSettings::CustomMap &r_base_settings);
+	static Error edit_existing_project_settings(const HashMap<String, Variant> &p_settings, const String &p_path, Ref<ConfigFile> p_project_godot);
+	static String get_default_project_path();
+};

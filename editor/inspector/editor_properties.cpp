@@ -4762,9 +4762,9 @@ EditorProperty *EditorInspectorDefaultPlugin::get_editor_for_property(Object *p_
 		} break;
 		case Variant::NODE_PATH: {
 			EditorPropertyNodePath *editor = memnew(EditorPropertyNodePath);
-			if (effective_hint == PROPERTY_HINT_NODE_PATH_VALID_TYPES && !effective_hint_text.is_empty()) {
-				Vector<String> types = effective_hint_text.split(",", false);
-				Vector<StringName> sn = Variant(types); //convert via variant
+			if (p_hint == PROPERTY_HINT_NODE_PATH_VALID_TYPES && !p_hint_text.is_empty()) {
+				Vector<String> types = p_hint_text.split(",", false);
+				Vector<StringName> sn = Variant(types).to<Vector<StringName>>(); //convert via variant
 				editor->setup(sn, (p_usage & PROPERTY_USAGE_NODE_PATH_FROM_SCENE_ROOT));
 			}
 			return editor;
@@ -4777,8 +4777,8 @@ EditorProperty *EditorInspectorDefaultPlugin::get_editor_for_property(Object *p_
 		case Variant::OBJECT: {
 			if (effective_hint == PROPERTY_HINT_NODE_TYPE) {
 				EditorPropertyNodePath *editor = memnew(EditorPropertyNodePath);
-				Vector<String> types = effective_hint_text.split(",", false);
-				Vector<StringName> sn = Variant(types); //convert via variant
+				Vector<String> types = p_hint_text.split(",", false);
+				Vector<StringName> sn = Variant(types).to<Vector<StringName>>(); //convert via variant
 				editor->setup(sn, false, true);
 				return editor;
 			} else {

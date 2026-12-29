@@ -1580,6 +1580,9 @@ private:
 	///
 	friend class GDScriptTraitAnalyzer;
 	friend class GDScriptLinter;
+#ifdef TOOLS_ENABLED
+	friend class LSPParseResult;
+#endif
 
 	bool _is_tool = false;
 	String script_path;

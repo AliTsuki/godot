@@ -96,6 +96,7 @@ public:
 		ONREADY_WITH_CAST, // The cast will silently assign `null` if the node has a wrong type. This is likely not intended.
 		ENUM_AS_TRAIT_BOUND, ///an enum was used where a trait bound is required
 		IMPLICIT_CONVERSION_CAUSES_COPY, // Implicit type conversion between array types resulting in array being passed by value.
+		RPC_NOT_ON_NODE, // The '@rpc' annotation is used but the class does not inherit 'Node'.
 #ifndef DISABLE_DEPRECATED
 		PROPERTY_USED_AS_FUNCTION, // Function not found, but there's a property with the same name.
 		CONSTANT_USED_AS_FUNCTION, // Function not found, but there's a constant with the same name.
@@ -159,6 +160,7 @@ public:
 		WARN, // ONREADY_WITH_CAST
 		WARN, /// ENUM_AS_TRAIT_BOUND
 		WARN, // IMPLICIT_CONVERSION_CAUSES_COPY
+		ERROR, // RPC_NOT_ON_NODE
 #ifndef DISABLE_DEPRECATED
 		WARN, // PROPERTY_USED_AS_FUNCTION
 		WARN, // CONSTANT_USED_AS_FUNCTION

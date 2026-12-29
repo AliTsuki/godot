@@ -2720,6 +2720,11 @@ void GDScriptAnalyzer::resolve_annotation(GDScriptParser::AnnotationNode *p_anno
 		p_annotation->attach_to_base = base;
 		return;
 	}
+#ifdef DEBUG_ENABLED
+	if (p_annotation->name == "@rpc" && !ClassDB::is_parent_class(parser->current_class->base_type.native_type, Node::get_class_static())) {
+		parser->push_warning(p_annotation, GDScriptWarning::RPC_NOT_ON_NODE, p_annotation->name);
+	}
+#endif
 
 	const MethodInfo &annotation_info = parser->valid_annotations[p_annotation->name].info;
 
