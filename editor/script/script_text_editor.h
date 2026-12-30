@@ -136,7 +136,7 @@ class ScriptTextEditor : public CodeEditorBase {
 		GDCLASS(DocumentMenuHandlerScTE, DocumentMenuHandlerCEB);
 
 	protected:
-		MenuButton* reginleif_menu = nullptr;
+		PopupMenu *reginleif_menu = nullptr;
 		void _reginleif_item_pressed(int p_id) { _edit_option(p_id); }
 		void _update_breakpoint_list() override;
 

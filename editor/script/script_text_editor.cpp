@@ -168,16 +168,19 @@ ScriptTextEditor::DocumentMenuHandlerScTE::DocumentMenuHandlerScTE(DocumentEdito
 	search_menu_popup->add_separator();
 	search_menu_popup->add_shortcut(ED_GET_SHORTCUT("script_text_editor/show_tooltip"), SHOW_TOOLTIP_AT_CARET);
 	search_menu_popup->add_shortcut(ED_GET_SHORTCUT("script_text_editor/contextual_help"), HELP_CONTEXTUAL);
-	reginleif_menu = memnew(MenuButton);
-	reginleif_menu->set_text(TTRC("Reginleif"));
-	reginleif_menu->set_switch_on_hover(true);
-	reginleif_menu->get_popup()->add_shortcut(ED_GET_SHORTCUT("script_text_editor/extract_function"), EXTRACT_FUNCTION);
-	reginleif_menu->get_popup()->set_item_text(-1, TTR("Extract Function..."));
-#ifdef DEBUG_ENABLED
-	reginleif_menu->get_popup()->add_item(TTRC("Show Disassembly"), SHOW_DISASSEMBLY);
-#endif
-	reginleif_menu->get_popup()->connect("id_pressed", callable_mp(this, &DocumentMenuHandlerScTE::_reginleif_item_pressed));
-	add_child(reginleif_menu);
+
+	edit_menu_popup->add_separator();
+	{
+		reginleif_menu = memnew(PopupMenu);
+		reginleif_menu->set_title(TTRC("Reginleif"));
+		reginleif_menu->add_shortcut(ED_GET_SHORTCUT("script_text_editor/extract_function"), EXTRACT_FUNCTION);
+		reginleif_menu->set_item_text(-1, TTR("Extract Function..."));
+	#ifdef DEBUG_ENABLED
+		reginleif_menu->add_item(TTRC("Show Disassembly"), SHOW_DISASSEMBLY);
+	#endif
+		reginleif_menu->connect("id_pressed", callable_mp(this, &DocumentMenuHandlerScTE::_reginleif_item_pressed));
+		edit_menu_popup->add_submenu_node_item(TTRC("Reginleif"), reginleif_menu);
+	}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
